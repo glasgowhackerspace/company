@@ -19,6 +19,16 @@ normalheadings,DIV=9,twoside=false]{scrbook}
 \author{Author Name} 
 \date{\today} 
 
+% stupid bullshit to remove section numbers but keep references working
+\renewcommand{\thesection}{}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\makeatletter
+\def\@seccntformat#1{\csname #1ignore\expandafter\endcsname\csname the#1\endcsname\quad}
+\let\sectionignore\@gobbletwo
+\let\latex@numberline\numberline
+\def\numberline#1{\if\relax#1\relax\else\latex@numberline{#1}\fi}
+\makeatother
+
 \begin{document}
 
 
@@ -103,7 +113,7 @@ You are welcome to invite guests to the space!
 They can use the space, including equipment.
 It's important to note that \textbf{you} are then responsible for that person, including their safety, and damage they might do to the space or shared equipment.
 
-\subsection{Other guests}
+\subsection*{Other guests}
 
 When the space is open (see section `\nameref{opening}'), the public is invited to visit the space.
 If someone does decide to visit, \textbf{all} members (and especially board) present are responsible for those people.
@@ -158,7 +168,7 @@ For smaller things (think adding lights, decorations, or anything else non-perma
 This ethos extends to running events such as meetups around a topic.
 You can always ask the membership or board if you are unsure.
 
-\subsection{Decision making}
+\subsection*{Decision making}
 
 Bigger decisions that affect everyone should be made with the membership, usually by vote.
 For things that relate to the company itself, this will be done at either an AGM or an EGM.
@@ -166,4 +176,5 @@ For things relating to the space, this will usually be done in an ad-hoc way.
 
 \newpage
 \end{document}
+
 
